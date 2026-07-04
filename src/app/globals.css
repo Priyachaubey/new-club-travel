@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette recovered from production build (Club Radiant International) */
+  --color-navy-50: #eef1f7;
+  --color-navy-200: #c3cde2;
+  --color-navy-600: #3a4a6b;
+  --color-navy-700: #263352;
+  --color-navy-800: #16203a;
+  --color-navy-900: #0d1423;
+  --color-navy-950: #080c16;
+
+  --color-gold-50: #fbf6e9;
+  --color-gold-300: #e2c987;
+  --color-gold-400: #d4b968;
+  --color-gold-500: #c9a84c;
+  --color-gold-600: #a8873a;
+
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  scroll-behavior: auto; /* Lenis takes over smooth scrolling */
+  background-color: var(--color-navy-950);
+}
+
+body {
+  background-color: var(--color-navy-950);
+  color: #f5f2ea;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glassmorphism utility used across recovered + new components */
+.glass {
+  background: rgba(13, 20, 35, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(90deg, #e2c987 0%, #c9a84c 50%, #a8873a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
